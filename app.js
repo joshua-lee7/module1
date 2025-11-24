@@ -4,17 +4,19 @@ const hbs = require('hbs');
 
 const app = express();
 
-// Views under app_server/views
+// View engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
-// Routers under app_server/routes
-const indexRouter  = require('./app_server/routes/index');
-const travlrRouter = require('./app_server/routes/travlr');
+// Routers
+const indexRouter = require('./app_server/routes/index');
+const travelRouter = require('./app_server/routes/travel');
 
+// Static folder
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.use('/', indexRouter);
-app.use('/travel', travlrRouter);
+app.use('/travel', travelRouter);
 
 module.exports = app;
