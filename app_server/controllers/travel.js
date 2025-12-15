@@ -1,13 +1,13 @@
-var fs = require('fs');
-var trips = JSON.parse(fs.readFileSync('./data/trips.json', 'utf8'));
+const Trip = require('../models/travlr');
 
-const travel = (req, res) => {
-  res.render('travel', {
-    title: 'Travlr Getaways',
-    trips: trips
-  });
+/* GET travel view */
+const travel = async (req, res, next) => {
+  try {
+    const trips = await Trip.find({}).lean();
+    res.render('travel', { title: 'Travlr Getaways', trips });
+  } catch (err) {
+    next(err);
+  }
 };
 
-module.exports = {
-  travel
-};
+module.exports = { travel };
