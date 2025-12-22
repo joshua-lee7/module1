@@ -16,13 +16,17 @@
 						<div class="body">
 							<h1>Travel</h1>
 							<div id="trips">
-								{{#each trips}}
-									<div class="trip">
-										<h2>{{name}}</h2>
-										<img src="/images/{{image}}" alt="{{name}}">
-										{{{description}}}
-									</div>
-								{{/each}}
+							{{#each trips}}
+								<div class="trip">
+								<h2>{{name}}</h2>
+
+								<a href="/api/trips/{{code}}" target="_blank">
+									<img src="/images/{{image}}" alt="{{name}}">
+								</a>
+
+								{{{description}}}
+								</div>
+							{{/each}}
 							</div>
 						</div>
 					</div>

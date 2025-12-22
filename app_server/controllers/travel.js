@@ -1,13 +1,27 @@
-const Trip = require('../models/travlr');
+// app_server/controllers/travel.js
+const axios = require('axios');
 
-/* GET travel view */
-const travel = async (req, res, next) => {
+const apiOptions = {
+  server: 'http://localhost:3000'
+};
+
+const renderTravelList = (req, res, trips) => {
+  res.render('travel', {
+    title: 'Travlr Getaways',
+    trips
+  });
+};
+
+const travel = async (req, res) => {
   try {
-    const trips = await Trip.find({}).lean();
-    res.render('travel', { title: 'Travlr Getaways', trips });
+    const response = await axios.get(`${apiOptions.server}/api/trips`);
+    renderTravelList(req, res, response.data);
   } catch (err) {
-    next(err);
+    console.error(err);
+    res.render('error', { message: 'Error getting trips', error: err });
   }
 };
 
-module.exports = { travel };
+module.exports = {
+  travel
+};
